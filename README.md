@@ -1,20 +1,16 @@
 # ai-development-workflow
 
-一套供 Codex 使用的个人开发工作流。用日常中文指令推进游戏、插件和工具开发，让需求、实现、验证和交接能在不同会话之间延续。涉及 Cocos Creator 时再读取引擎专项。
-
-**当前状态**　首版源码已通过本地结构检查，尚未发布。独立样例、安装后的自然语言触发和跨会话行为仍待验证。
+用 Codex 初始化和维护项目自己的开发文档。日常开发通过项目的 AGENTS.md、工作流和功能页衔接，换机时带上这些资料即可继续使用。
 
 ## 如何使用
 
-安装单元是 [skills/ai-development-workflow](skills/ai-development-workflow/) 整个子目录，保留入口、参考资料与模板的相对位置。根目录的方案和变更记录留在开发仓库。
+安装单元为 [skills/ai-development-workflow](skills/ai-development-workflow/) 整个目录。新版仅显式调用，需安装包含 [openai.yaml](skills/ai-development-workflow/agents/openai.yaml) 的版本。旧版的安装验收不覆盖本次调整。
 
-安装后，在目标项目中明确发起初始化。例如在新 Cocos 工程中说：
+- 初始化时说“`$ai-development-workflow` 初始化这个项目，保留已有规则和分工。”
+- 升级前说“`$ai-development-workflow` 比较项目工作流与新版模板，先讨论差异。”仅合并已授权的内容。
+- 提取经验时说“`$ai-development-workflow` 分析这个项目有哪些可复用的开发经验。”默认只提建议。
 
-> 这是一个新的 Cocos 项目，按照我的游戏开发工作流进行初始化。
-
-初始化先检查现有规则和分工。轻量工程默认只补 AGENTS.md，标准和大型工程还会补齐进度入口。已有等价资料优先复用。启用声明写在目标项目的 AGENTS.md 中，其他工程沿用原流程。
-
-可用 `$ai-development-workflow` 显式调用，单次调用不会自动永久启用项目。
+轻量工具默认一份 AGENTS.md，标准非 Cocos 项目八份 MD，标准 Cocos 项目九份。已有资料优先复用。初始化不代跑导出、构建或提交，后续日常指令无需调用 Skill。
 
 ## 日常协作
 
@@ -31,12 +27,5 @@
 
 ## 仓库导航
 
-| 位置 | 用途 |
-|---|---|
-| [SKILL.md](skills/ai-development-workflow/SKILL.md) | 判断项目是否启用、当前允许的操作和需要读取的资料 |
-| [references](skills/ai-development-workflow/references/) | 初始化、功能开发、工程共识、测试与排查、收尾、文档维护、Cocos 专项 |
-| [assets/templates](skills/ai-development-workflow/assets/templates/) | AGENTS、STATUS、功能任务和存量补档四份模板 |
-| [建设方案](AI游戏开发工作流与Skill建设方案.md) | 设计取舍、工作流来源与验收计划 |
-| [变更记录](CHANGELOG.md) | 未发布改动及已验证范围 |
-
-首版仅包含 Markdown 和模板，按权限复用目标项目的工具。初始化不代跑业务生成或构建，收尾不自动提交、推送或修改全局 Skill。
+- [入口](skills/ai-development-workflow/SKILL.md)、[初始化与维护说明](skills/ai-development-workflow/references/)及[九份项目模板](skills/ai-development-workflow/assets/templates/)
+- [建设方案](AI游戏开发工作流与Skill建设方案.md)、[验收场景](tests/第二轮验收场景.md)及[变更记录](CHANGELOG.md)
